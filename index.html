@@ -62,7 +62,7 @@
   const firstGroup = document.querySelector('.group');
   function setTickerSpeed() {
     const loopWidth = firstGroup.getBoundingClientRect().width;
-    track.style.setProperty('--scroll-duration', `${loopWidth / 110}s`);
+    track.style.setProperty('--scroll-duration', `${loopWidth / 60}s`);
   }
   setTickerSpeed();
   window.addEventListener('resize', setTickerSpeed);
