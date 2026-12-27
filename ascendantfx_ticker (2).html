@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascendant FX Scrolling Ticker</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  .ticker {
+    width: 100%; height: 100px; overflow: hidden;
+    display: flex; align-items: center;
+    background: #050505; color: #fff;
+    font: 700 70px/1.1 Arial, Helvetica, sans-serif;
+    white-space: nowrap;
+  }
+  .track { display: flex; width: max-content; animation: scroll var(--scroll-duration, 20s) linear infinite; }
+  .group { display: flex; align-items: center; flex: none; gap: 22px; padding-right: 22px; }
+  .white { color: #fff; }
+  .blue { color: #229ED9; }
+  .sep { color: #777; }
+  .telegram { width: 64px; height: 64px; display: inline-block; vertical-align: middle; }
+  .tg-wrap { display: inline-flex; align-items: center; gap: 16px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+</style>
+</head>
+<body>
+<div class="ticker" aria-label="Ascendant FX scrolling ticker">
+  <div class="track">
+    <div class="group">
+      <span class="white">ASCENDANT FX</span><span class="sep">•</span>
+      <span class="tg-wrap">
+        <svg class="telegram" viewBox="0 0 24 24" aria-label="Telegram" role="img">
+          <circle cx="12" cy="12" r="12" fill="#229ED9"/>
+          <path fill="#fff" d="M18.7 6.7 16.5 17c-.16.73-.6.91-1.22.57l-3.38-2.49-1.63 1.57c-.18.18-.33.33-.67.33l.24-3.44 6.27-5.67c.27-.24-.06-.38-.42-.14l-7.75 4.88-3.34-1.04c-.73-.23-.74-.73.15-1.06l13.05-5.03c.6-.22 1.12.14.92 1.22Z"/>
+        </svg>
+        <span class="blue">TELEGRAM: @ASCENDANTFX</span>
+      </span>
+      <span class="sep">•</span>
+      <span class="white">NOT FINANCIAL ADVICE</span><span class="sep">•</span>
+      <span class="white">TRADE RESPONSIBLY</span><span class="sep">•</span>
+    </div>
+    <div class="group" aria-hidden="true">
+      <span class="white">ASCENDANT FX</span><span class="sep">•</span>
+      <span class="tg-wrap">
+        <svg class="telegram" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#229ED9"/>
+          <path fill="#fff" d="M18.7 6.7 16.5 17c-.16.73-.6.91-1.22.57l-3.38-2.49-1.63 1.57c-.18.18-.33.33-.67.33l.24-3.44 6.27-5.67c.27-.24-.06-.38-.42-.14l-7.75 4.88-3.34-1.04c-.73-.23-.74-.73.15-1.06l13.05-5.03c.6-.22 1.12.14.92 1.22Z"/>
+        </svg>
+        <span class="blue">TELEGRAM: @ASCENDANTFX</span>
+      </span>
+      <span class="sep">•</span>
+      <span class="white">NOT FINANCIAL ADVICE</span><span class="sep">•</span>
+      <span class="white">TRADE RESPONSIBLY</span><span class="sep">•</span>
+    </div>
+  </div>
+</div>
+<script>
+  // Keep the ticker moving at exactly 150 CSS pixels per second.
+  const track = document.querySelector('.track');
+  const firstGroup = document.querySelector('.group');
+  function setTickerSpeed() {
+    const loopWidth = firstGroup.getBoundingClientRect().width;
+    track.style.setProperty('--scroll-duration', `${loopWidth / 150}s`);
+  }
+  setTickerSpeed();
+  window.addEventListener('resize', setTickerSpeed);
+</script>
+</body>
+</html>
